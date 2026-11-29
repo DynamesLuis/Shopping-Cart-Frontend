@@ -5,11 +5,13 @@ import ProductCard from "../components/ProductCard";
 import ProductSkeleton from "../components/ProductSkeleton";
 import ErrorMsg from "./ErrorMsg";
 import ProductPageHeader from "../components/ProductPageHeader";
+import { useSearchParams } from "react-router";
 
 export default function ShopPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedCategory = searchParams.get("category");
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
-  const [selectedCategory, setSelectedCategory] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -44,8 +46,25 @@ export default function ShopPage() {
     return () => controller.abort();
   }, []);
 
+  useEffect(() => {
+    if (categories.length === 0 || selectedCategory === null) {
+      return;
+    }
+
+    const isValidCategory = categories.includes(selectedCategory);
+
+    if (!isValidCategory) {
+      setSearchParams({}, { replace: true });
+    }
+  }, [categories, selectedCategory, setSearchParams]);
+
   const handleCategoryClick = (category) => {
-    setSelectedCategory(category);
+    if (category === null) {
+      setSearchParams({});
+      return;
+    }
+
+    setSearchParams({ category });
   };
 
   const handleSearchChange = (e) => {
