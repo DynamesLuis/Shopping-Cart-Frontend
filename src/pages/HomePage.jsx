@@ -75,7 +75,7 @@ export default function HomePage() {
           </p>
 
           <Link
-            href="/shop"
+            to="/shop"
             className="inline-flex items-center gap-3 bg-neutral-900
               px-7 py-4 text-sm text-white transition
               hover:bg-neutral-700"
@@ -113,7 +113,7 @@ export default function HomePage() {
           </div>
 
           <Link
-            href="/shop"
+            to="/shop"
             className="hidden text-sm underline
               underline-offset-4 sm:block"
           >
@@ -159,7 +159,7 @@ export default function HomePage() {
           </p>
 
           <Link
-            href="/shop"
+            to="/shop"
             className="mt-8 border border-neutral-900
               px-7 py-3 text-sm transition
               hover:bg-neutral-900 hover:text-white"
