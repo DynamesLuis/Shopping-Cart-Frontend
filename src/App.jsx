@@ -1,4 +1,4 @@
-import { Outlet } from "react-router";
+import { Outlet, ScrollRestoration } from "react-router";
 import Header from "./ui/Header";
 import Footer from "./ui/Footer";
 import { CartProvider } from "./context/CartContext";
@@ -14,6 +14,7 @@ function App() {
             <Outlet />
           </main>
           <Footer />
+          <ScrollRestoration/>
         </div>
       </CartProvider>
     </ToastProvider>

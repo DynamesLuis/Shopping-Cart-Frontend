@@ -1,8 +1,10 @@
+import { Link } from "react-router";
+
 const categories = [
-  "Electronics",
-  "Jewelery",
-  "Men's clothing",
-  "Women's clothing",
+  "electronics",
+  "jewelery",
+  "men's clothing",
+  "women's clothing",
 ];
 
 const socialMedia = ["Instagram", "Facebook", "Pinterest", "TikTok"];
@@ -47,9 +49,12 @@ export default function Footer() {
             <ul className="flex flex-col gap-3 text-sm text-neutral-500">
               {categories.map((category) => (
                 <li key={category}>
-                  <a href="/shop" className="transition hover:text-black">
+                  <Link
+                    to={`/shop?${new URLSearchParams({ category })}`}
+                    className="transition hover:text-black capitalize"
+                  >
                     {category}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -70,8 +75,6 @@ export default function Footer() {
           </div>
         </div>
       </div>
-
-      {/* Copyright */}
       <div className="mx-auto mt-12 max-w-7xl border-t border-neutral-200 pt-6">
         <p className="text-center text-xs text-neutral-400">
           © {new Date().getFullYear()} My Shopping. All rights reserved.
