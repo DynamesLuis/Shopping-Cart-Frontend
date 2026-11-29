@@ -4,6 +4,7 @@ import { getProducts } from "../services/productsService";
 import ProductSkeleton from "../components/ProductSkeleton";
 import ErrorMsg from "./ErrorMsg";
 import collection from "../assets/collection.avif";
+import { Link } from "react-router";
 
 export default function HomePage() {
   const [featuredProducts, setFeaturedProducts] = useState([]);
@@ -73,7 +74,7 @@ export default function HomePage() {
             clutter, more meaning.
           </p>
 
-          <a
+          <Link
             href="/shop"
             className="inline-flex items-center gap-3 bg-neutral-900
               px-7 py-4 text-sm text-white transition
@@ -81,7 +82,7 @@ export default function HomePage() {
           >
             Explore Collection
             <span aria-hidden="true">→</span>
-          </a>
+          </Link>
         </div>
 
         <div
@@ -96,7 +97,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Featured Products */}
       <section className="mx-auto max-w-7xl px-6 py-16">
         <div className="mb-10 flex items-end justify-between">
           <div>
@@ -112,13 +112,13 @@ export default function HomePage() {
             </h2>
           </div>
 
-          <a
+          <Link
             href="/shop"
             className="hidden text-sm underline
               underline-offset-4 sm:block"
           >
             View all products →
-          </a>
+          </Link>
         </div>
 
         <div
@@ -131,7 +131,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Promotional Banner */}
       <section className="mx-auto max-w-7xl px-6 pb-20">
         <div
           className="flex flex-col items-center justify-center
@@ -159,14 +158,14 @@ export default function HomePage() {
             make everyday life better.
           </p>
 
-          <a
+          <Link
             href="/shop"
             className="mt-8 border border-neutral-900
               px-7 py-3 text-sm transition
               hover:bg-neutral-900 hover:text-white"
           >
             Discover more
-          </a>
+          </Link>
         </div>
       </section>
     </div>
