@@ -37,7 +37,9 @@ export default function ShopPage() {
           setError(error.message);
         }
       } finally {
-        setIsLoading(false);
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
       }
     };
 
@@ -71,15 +73,6 @@ export default function ShopPage() {
     setSearchQuery(e.target.value);
   };
 
-  if (isLoading)
-    return (
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-4">
-        {Array.from({ length: 12 }).map((_, index) => (
-          <ProductSkeleton key={index} />
-        ))}
-      </div>
-    );
-
   if (error) {
     return <ErrorMsg message={error} />;
   }
@@ -90,6 +83,7 @@ export default function ShopPage() {
         categories={categories}
         selectedCategory={selectedCategory}
         onSelectCategory={handleCategoryClick}
+        isLoading={isLoading}
       />
       <div className="ml-auto mt-2 w-xs">
         <label htmlFor="search" className="relative flex items-center">
@@ -120,11 +114,19 @@ export default function ShopPage() {
           </svg>
         </label>
       </div>
-      <div className="mt-8 grid grid-cols-[repeat(auto-fill,200px)] justify-center gap-10 sm:justify-between">
-        {filteredProducts.map((product) => {
-          return <ProductCard key={product.id} product={product} />;
-        })}
-      </div>
+      {isLoading ? (
+        <div className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-4">
+          {Array.from({ length: 12 }).map((_, index) => (
+            <ProductSkeleton key={index} />
+          ))}
+        </div>
+      ) : (
+        <div className="mt-8 grid grid-cols-[repeat(auto-fill,200px)] justify-center gap-10 sm:justify-between">
+          {filteredProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
