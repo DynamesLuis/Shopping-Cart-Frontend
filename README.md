@@ -103,6 +103,11 @@ Throughout this project, I gained practical experience with:
 - Add product details pages.
 - Include product sorting and additional filtering options.
 
+## Credits
+Design inspiration: Michael Agboola
+url: [dribbble](https://dribbble.com/shots/24893532-Simple-E-Commerce-UI)
+The original design served as inspiration for the UI and visual style of this project. The application was independently developed for learning and practice purposes.
+
 ### Performance and User Experience
 - Optimize product images and loading performance.
 - Implement pagination or infinite scrolling.
