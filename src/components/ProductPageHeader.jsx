@@ -2,11 +2,13 @@ import CategoryButton from "./CategoryButton";
 import categoryInfo from "../constants/categoryInfo";
 import TitlePage from "./shared/TitlePage";
 import DescriptionPage from "./shared/DescriptionPage";
+import CategorySkeleton from "./CategorySkeleton";
 
 export default function ProductPageHeader({
   categories,
   selectedCategory,
   onSelectCategory,
+  isLoading,
 }) {
   let title;
   let description;
@@ -23,23 +25,29 @@ export default function ProductPageHeader({
       <TitlePage title={title} />
       <DescriptionPage description={description} />
       <div className="flex w-full justify-center gap-3 flex-wrap">
-        <CategoryButton
-          label={"All"}
-          onSelectCategory={onSelectCategory}
-          selectedCategory={selectedCategory}
-          category={null}
-        />
-        {categories.map((category, index) => {
-          return (
+        {!isLoading ? (
+          <>
             <CategoryButton
-              key={index}
-              label={category}
-              selectedCategory={selectedCategory}
+              label={"All"}
               onSelectCategory={onSelectCategory}
-              category={category}
+              selectedCategory={selectedCategory}
+              category={null}
             />
-          );
-        })}
+            {categories.map((category, index) => {
+              return (
+                <CategoryButton
+                  key={index}
+                  label={category}
+                  selectedCategory={selectedCategory}
+                  onSelectCategory={onSelectCategory}
+                  category={category}
+                />
+              );
+            })}
+          </>
+        ) : (
+          <CategorySkeleton />
+        )}
       </div>
     </header>
   );

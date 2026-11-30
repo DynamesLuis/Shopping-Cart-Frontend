@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import HomeProductCard from "../components/HomeProductCard";
 import { getProducts } from "../services/productsService";
-import ProductSkeleton from "../components/ProductSkeleton";
 import ErrorMsg from "./ErrorMsg";
 import collection from "../assets/collection.avif";
 import { Link } from "react-router";
+import HomeProructSkeleton from "../components/HomeProructSkeleton";
 
 export default function HomePage() {
   const [featuredProducts, setFeaturedProducts] = useState([]);
@@ -23,7 +23,9 @@ export default function HomePage() {
           setError(error.message);
         }
       } finally {
-        setIsLoading(false);
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
       }
     };
 
@@ -31,15 +33,6 @@ export default function HomePage() {
 
     return () => controller.abort();
   }, []);
-
-  if (isLoading)
-    return (
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-4">
-        {Array.from({ length: 12 }).map((_, index) => (
-          <ProductSkeleton key={index} />
-        ))}
-      </div>
-    );
 
   if (error) {
     return <ErrorMsg message={error} />;
@@ -125,9 +118,13 @@ export default function HomePage() {
           className="grid grid-cols-2 gap-5
           md:grid-cols-4 md:gap-7"
         >
-          {featuredProducts.map((product) => (
-            <HomeProductCard key={product.id} productData={product} />
-          ))}
+          {isLoading
+            ? Array.from({ length: 4 }).map((_, index) => (
+                <HomeProructSkeleton key={index} />
+              ))
+            : featuredProducts.map((product) => (
+                <HomeProductCard key={product.id} productData={product} />
+              ))}
         </div>
       </section>
 
